@@ -1,9 +1,27 @@
 // Kalshi API utility functions
 
-const CATEGORY_TAGS = {
-  Politics: "Trump,House",
+// Load category tags from environment variable
+// Expected format: JSON object like {"Politics":"Trump,House","Sports":"NBA,NFL"}
+const DEFAULT_CATEGORY_TAGS: Record<string, string> = {
+  
 }
 
+const getCategoryTags = (): Record<string, string> => {
+  try {
+    const envTags = process.env.NEXT_PUBLIC_KALSHI_CATEGORY_TAGS
+    if (envTags) {
+      const parsed = JSON.parse(envTags)
+      if (typeof parsed === 'object' && parsed !== null) {
+        return parsed as Record<string, string>
+      }
+    }
+  } catch (error) {
+    console.warn('[Kalshi] Failed to parse NEXT_PUBLIC_KALSHI_CATEGORY_TAGS, using defaults:', error)
+  }
+  return DEFAULT_CATEGORY_TAGS
+}
+
+const CATEGORY_TAGS = getCategoryTags()
 const KALSHI_BASE_URL = "https://api.elections.kalshi.com/trade-api/v2"
 
 interface Series {
