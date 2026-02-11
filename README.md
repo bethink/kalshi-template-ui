@@ -145,5 +145,48 @@ See `GOOGLE_AUTH_SETUP.md` for authentication configuration.
 | `GOOGLE_CLIENT_ID` | Yes | Google OAuth client ID |
 | `GOOGLE_CLIENT_SECRET` | Yes | Google OAuth client secret |
 | `NEXT_PUBLIC_KALSHI_CATEGORY_TAGS` | No | Kalshi market filters (JSON) |
+| `NEXT_PUBLIC_MOCK_AUTH` | No | Bypass OAuth for testing (see below) |
 
 **Note:** Variables prefixed with `NEXT_PUBLIC_` are exposed to the browser and can be accessed client-side. Never put secrets in `NEXT_PUBLIC_` variables!
+
+## Mock Authentication (v0 Preview / Iframe Testing)
+
+When testing the application in environments where OAuth doesn't work properly (like v0 preview or embedded iframes), you can bypass authentication:
+
+### Enable Mock Auth
+
+Set this environment variable in your `.env.local`:
+
+```bash
+NEXT_PUBLIC_MOCK_AUTH=true
+```
+
+### What This Does
+
+- Bypasses Google OAuth authentication
+- Provides a mock user session automatically ("V0 Preview User")
+- Shows a simplified auth dialog with preview mode message
+- Allows you to test the full application UI without authentication restrictions
+
+### When to Use
+
+- Testing in v0.dev preview
+- Developing in iframe-embedded environments
+- Quick UI testing without setting up OAuth
+- Demos where authentication isn't needed
+
+### When NOT to Use
+
+- Production deployments
+- Testing actual authentication flows
+- When you need real user sessions
+
+### Disable for Production
+
+Make sure to set it to `false` or remove it entirely before deploying:
+
+```bash
+NEXT_PUBLIC_MOCK_AUTH=false
+```
+
+Or simply remove the line from your `.env.local`.
